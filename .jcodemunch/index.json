@@ -1,0 +1,254 @@
+{
+  "version": "1.0.0",
+  "tool": "jcodemunch-mcp",
+  "indexed_at": "2026-05-05T00:00:00Z",
+  "root": "/home/user/amplifier-bundle-superpowers",
+  "bundle": {
+    "name": "superpowers",
+    "version": "1.0.0",
+    "description": "Amplifier bundle — disciplined software development with TDD, systematic debugging, and structured planning"
+  },
+  "stats": {
+    "total_files": 15,
+    "total_lines": 3875,
+    "recipes": 7,
+    "skills": 3,
+    "agents": 1,
+    "behaviors": 1,
+    "context_files": 2
+  },
+  "files": [
+    {
+      "path": "bundle.md",
+      "type": "bundle-manifest",
+      "lines": 34,
+      "description": "Main bundle entry point. Declares bundle metadata and pulls in foundation, recipes, and superpowers-behavior.",
+      "tags": ["bundle", "manifest", "entry-point"],
+      "references": [
+        "context/philosophy.md",
+        "context/instructions.md",
+        "behaviors/superpowers.yaml"
+      ],
+      "external_deps": [
+        "git+https://github.com/microsoft/amplifier-foundation@main",
+        "git+https://github.com/microsoft/amplifier-recipes@main"
+      ]
+    },
+    {
+      "path": "README.md",
+      "type": "documentation",
+      "lines": 219,
+      "description": "Primary documentation. Covers installation, recipe catalogue, full workflow, skills, philosophy, and comparison with the original obra/superpowers.",
+      "tags": ["docs", "readme", "overview"]
+    },
+    {
+      "path": "agents/superpowers-expert.md",
+      "type": "agent",
+      "lines": 111,
+      "description": "Superpowers Expert agent. Routes users to the right recipe, explains philosophy, enforces TDD and systematic debugging.",
+      "tags": ["agent", "guidance", "routing"],
+      "trigger": "User mentions 'superpowers' or asks about development workflows",
+      "references": [
+        "context/philosophy.md",
+        "context/instructions.md",
+        "recipes/brainstorming.yaml",
+        "recipes/writing-plans.yaml",
+        "recipes/executing-plans.yaml",
+        "recipes/subagent-development.yaml",
+        "recipes/git-worktree-setup.yaml",
+        "recipes/finish-branch.yaml",
+        "skills/test-driven-development/SKILL.md",
+        "skills/systematic-debugging/SKILL.md",
+        "skills/verification-before-completion/SKILL.md"
+      ]
+    },
+    {
+      "path": "behaviors/superpowers.yaml",
+      "type": "behavior",
+      "lines": 16,
+      "description": "Reusable behavior definition. Composes the superpowers-expert agent and both context files. Use this for embedding Superpowers into another bundle without taking foundation.",
+      "tags": ["behavior", "composable"],
+      "includes": [
+        "agents/superpowers-expert.md",
+        "context/instructions.md",
+        "context/philosophy.md"
+      ]
+    },
+    {
+      "path": "context/instructions.md",
+      "type": "context",
+      "lines": 92,
+      "description": "Runtime usage guide injected into agent context. Lists all recipes and skills with when-to-use guidance and quick command examples.",
+      "tags": ["context", "instructions", "runtime"]
+    },
+    {
+      "path": "context/philosophy.md",
+      "type": "context",
+      "lines": 91,
+      "description": "Core philosophy document. Enumerates the 7 Iron Laws (TDD, systematic debugging, evidence over claims, YAGNI/DRY, structured planning, isolation, human checkpoints) and anti-patterns to avoid.",
+      "tags": ["context", "philosophy", "principles"]
+    },
+    {
+      "path": "docs/ANALYSIS_SUMMARY.md",
+      "type": "documentation",
+      "lines": 0,
+      "description": "Background analysis comparing this Amplifier port to the original obra/superpowers. Documents design decisions.",
+      "tags": ["docs", "analysis", "comparison"]
+    },
+    {
+      "path": "recipes/brainstorming.yaml",
+      "type": "recipe",
+      "lines": 257,
+      "description": "Turns a rough idea into a fully-formed, human-approved design document. 2-stage recipe: (1) Discovery & Design with 4 agent steps, (2) Finalization — save design and offer handoff.",
+      "tags": ["recipe", "design", "brainstorming", "planning"],
+      "inputs": ["topic (optional)", "project_path (default '.')"],
+      "outputs": ["docs/plans/YYYY-MM-DD-<topic>-design.md"],
+      "approval_gates": 1,
+      "stages": ["discovery-and-design", "finalization"],
+      "agents_used": ["foundation:zen-architect"]
+    },
+    {
+      "path": "recipes/writing-plans.yaml",
+      "type": "recipe",
+      "lines": 283,
+      "description": "Reads a design document and produces a detailed TDD implementation plan with bite-sized 2–5 min tasks, complete copy-pasteable code blocks, and exact test commands. Human approval gate before saving.",
+      "tags": ["recipe", "planning", "tdd", "implementation"],
+      "inputs": ["design_path (required)", "feature_name (optional)"],
+      "outputs": ["docs/plans/YYYY-MM-DD-<feature>-plan.md"],
+      "approval_gates": 1,
+      "stages": ["planning", "finalization"],
+      "agents_used": ["foundation:zen-architect"]
+    },
+    {
+      "path": "recipes/executing-plans.yaml",
+      "type": "recipe",
+      "lines": 377,
+      "description": "Executes implementation plans one batch at a time (default 3 tasks/batch). Human approval checkpoint between each batch. Designed to be re-invoked until all tasks are done.",
+      "tags": ["recipe", "execution", "batched", "human-in-loop"],
+      "inputs": ["plan_path (required)", "batch_size (default 3)"],
+      "approval_gates": 1,
+      "stages": ["plan-review", "batch-execution", "batch-report"],
+      "agents_used": ["foundation:modular-builder"]
+    },
+    {
+      "path": "recipes/subagent-development.yaml",
+      "type": "recipe",
+      "lines": 546,
+      "description": "Same-session execution with a fresh sub-agent per task plus two-stage review (spec check + quality check). Heavier per-task overhead but stronger review guarantees than executing-plans.",
+      "tags": ["recipe", "execution", "subagent", "review"],
+      "inputs": ["plan_path (required)"],
+      "approval_gates": 2,
+      "agents_used": ["foundation:modular-builder", "foundation:zen-architect"]
+    },
+    {
+      "path": "recipes/git-worktree-setup.yaml",
+      "type": "recipe",
+      "lines": 384,
+      "description": "Creates an isolated git worktree for a feature branch. Auto-detects project type, runs setup commands, runs baseline tests, and has an approval gate if the baseline is broken.",
+      "tags": ["recipe", "git", "worktree", "setup", "isolation"],
+      "inputs": ["branch_name (required)", "feature_name (optional)", "worktree_location (optional)"],
+      "approval_gates": 1,
+      "stages": ["discovery", "worktree-creation", "project-setup", "baseline-verification", "completion"],
+      "agents_used": ["foundation:git-ops", "foundation:modular-builder"]
+    },
+    {
+      "path": "recipes/finish-branch.yaml",
+      "type": "recipe",
+      "lines": 454,
+      "description": "Completes a feature branch: verifies tests, summarises changes, presents MERGE/PR/KEEP/DISCARD options, executes the choice, and cleans up the worktree.",
+      "tags": ["recipe", "git", "merge", "pr", "finish"],
+      "inputs": ["branch_name (optional)", "worktree_path (optional)"],
+      "approval_gates": 1,
+      "stages": ["verify-and-summarize", "option-selection", "execution", "cleanup"],
+      "agents_used": ["foundation:git-ops", "foundation:modular-builder"]
+    },
+    {
+      "path": "recipes/superpowers-full-development-cycle.yaml",
+      "type": "recipe",
+      "lines": 444,
+      "description": "Meta-recipe composing the full development lifecycle: Brainstorming → [APPROVE] → Worktree → Planning → [APPROVE] → Execution → [APPROVE] → Finish. 3 total approval gates.",
+      "tags": ["recipe", "meta", "full-cycle", "recommended"],
+      "inputs": ["feature_name (required)"],
+      "approval_gates": 3,
+      "composes": [
+        "recipes/brainstorming.yaml",
+        "recipes/git-worktree-setup.yaml",
+        "recipes/writing-plans.yaml",
+        "recipes/executing-plans.yaml",
+        "recipes/finish-branch.yaml"
+      ]
+    },
+    {
+      "path": "skills/test-driven-development/SKILL.md",
+      "type": "skill",
+      "lines": 218,
+      "description": "Canonical TDD methodology. Red-Green-Refactor cycle with mandatory watch-fail step, anti-rationalisation table, and a verification checklist.",
+      "tags": ["skill", "tdd", "testing", "methodology"],
+      "key_rules": [
+        "No production code without a failing test first",
+        "Watch test fail — never skip",
+        "Write minimal code to pass (no YAGNI)",
+        "Code written before tests must be deleted"
+      ]
+    },
+    {
+      "path": "skills/systematic-debugging/SKILL.md",
+      "type": "skill",
+      "lines": 219,
+      "description": "4-phase debugging framework: (1) Root Cause Investigation, (2) Pattern Analysis, (3) Hypothesis & Testing, (4) Implementation. Hard stop after 3 failed hypotheses — question the architecture.",
+      "tags": ["skill", "debugging", "systematic", "root-cause"],
+      "key_rules": [
+        "No fixes without root cause investigation first",
+        "One hypothesis at a time",
+        "Three failed fixes → question architecture"
+      ]
+    },
+    {
+      "path": "skills/verification-before-completion/SKILL.md",
+      "type": "skill",
+      "lines": 130,
+      "description": "Evidence-based completion checklist covering tests, manual verification, code self-review, and integration checks. Provides a standard Verification Report template.",
+      "tags": ["skill", "verification", "completion", "evidence"],
+      "key_rules": [
+        "No claiming success without verification",
+        "Verified = demonstrated working with evidence"
+      ]
+    }
+  ],
+  "dependency_graph": {
+    "bundle.md": ["behaviors/superpowers.yaml", "context/philosophy.md", "context/instructions.md"],
+    "behaviors/superpowers.yaml": ["agents/superpowers-expert.md", "context/instructions.md", "context/philosophy.md"],
+    "agents/superpowers-expert.md": [
+      "context/philosophy.md",
+      "context/instructions.md",
+      "recipes/brainstorming.yaml",
+      "recipes/writing-plans.yaml",
+      "recipes/executing-plans.yaml",
+      "recipes/subagent-development.yaml",
+      "recipes/git-worktree-setup.yaml",
+      "recipes/finish-branch.yaml",
+      "skills/test-driven-development/SKILL.md",
+      "skills/systematic-debugging/SKILL.md",
+      "skills/verification-before-completion/SKILL.md"
+    ],
+    "recipes/superpowers-full-development-cycle.yaml": [
+      "recipes/brainstorming.yaml",
+      "recipes/git-worktree-setup.yaml",
+      "recipes/writing-plans.yaml",
+      "recipes/executing-plans.yaml",
+      "recipes/finish-branch.yaml"
+    ]
+  },
+  "search_index": {
+    "tdd": ["skills/test-driven-development/SKILL.md", "context/philosophy.md", "context/instructions.md", "agents/superpowers-expert.md"],
+    "debugging": ["skills/systematic-debugging/SKILL.md", "context/philosophy.md", "agents/superpowers-expert.md"],
+    "verification": ["skills/verification-before-completion/SKILL.md", "context/philosophy.md"],
+    "planning": ["recipes/brainstorming.yaml", "recipes/writing-plans.yaml", "context/instructions.md"],
+    "execution": ["recipes/executing-plans.yaml", "recipes/subagent-development.yaml"],
+    "git": ["recipes/git-worktree-setup.yaml", "recipes/finish-branch.yaml"],
+    "worktree": ["recipes/git-worktree-setup.yaml", "context/philosophy.md"],
+    "approval": ["recipes/brainstorming.yaml", "recipes/writing-plans.yaml", "recipes/executing-plans.yaml", "recipes/git-worktree-setup.yaml", "recipes/finish-branch.yaml", "recipes/superpowers-full-development-cycle.yaml"],
+    "agent": ["agents/superpowers-expert.md", "behaviors/superpowers.yaml"],
+    "philosophy": ["context/philosophy.md", "README.md"]
+  }
+}
