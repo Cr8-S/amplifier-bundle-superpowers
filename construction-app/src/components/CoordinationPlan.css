@@ -1,0 +1,108 @@
+.coord-plan {
+  padding-top: 1rem;
+}
+
+.panel-section {
+  margin-bottom: 2rem;
+}
+
+.panel-section h3 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--gray-700);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.milestone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.milestone-card {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+}
+
+.milestone-card.hold-point {
+  border-left: 4px solid var(--red);
+  background: var(--red-light);
+}
+
+.milestone-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.milestone-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--gray-800);
+}
+
+.milestone-timing {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gray-400);
+  white-space: nowrap;
+}
+
+.milestone-trades {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.trade-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--blue-100);
+  color: var(--blue-700);
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  border: 1px solid #BFDBFE;
+}
+
+.trade-arrow {
+  color: var(--gray-400);
+  font-size: 0.85rem;
+}
+
+.milestone-action {
+  font-size: 0.875rem;
+  color: var(--gray-700);
+  line-height: 1.6;
+}
+
+.submittal-note {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--yellow);
+  background: var(--yellow-light);
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  border: 1px solid #FDE68A;
+}
+
+.submittal-note span {
+  font-weight: 700;
+}
+
+.empty-state {
+  color: var(--gray-400);
+  font-style: italic;
+  padding: 2rem 0;
+  text-align: center;
+}

@@ -1,0 +1,229 @@
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Summary bar */
+.summary-bar {
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.summary-left {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.summary-left > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.summary-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gray-400);
+  font-weight: 600;
+}
+
+.summary-value {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--gray-800);
+}
+
+.file-name {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.summary-right {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  padding: 0.3rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badge-critical {
+  background: var(--red-light);
+  color: var(--red);
+  border: 1px solid #FECACA;
+}
+
+.badge-high {
+  background: var(--yellow-light);
+  color: var(--yellow);
+  border: 1px solid #FDE68A;
+}
+
+.badge-steps {
+  background: var(--blue-100);
+  color: var(--blue-700);
+  border: 1px solid #BFDBFE;
+}
+
+/* Overview */
+.overview-card {
+  background: var(--blue-100);
+  border-left: 4px solid var(--blue-700);
+  border-radius: 0 8px 8px 0;
+  padding: 0.875rem 1.25rem;
+  color: var(--gray-700);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 2px solid var(--gray-200);
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 0.65rem 1.1rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--gray-600);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--blue-900);
+}
+
+.tab.active {
+  color: var(--blue-900);
+  border-bottom-color: var(--orange);
+  font-weight: 700;
+}
+
+/* Tab content */
+.tab-content {
+  min-height: 300px;
+}
+
+/* Panel sections */
+.panel-section {
+  margin-bottom: 1.75rem;
+}
+
+.panel-section h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--gray-700);
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.empty-state {
+  color: var(--gray-400);
+  font-style: italic;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+/* Schedule panel */
+.schedule-panel {
+  padding-top: 1rem;
+}
+
+.lead-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  background: var(--white);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--gray-200);
+}
+
+.lead-table th {
+  background: var(--gray-50);
+  padding: 0.65rem 1rem;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--gray-600);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.lead-table td {
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--gray-100);
+  color: var(--gray-700);
+}
+
+.lead-table tr:last-child td {
+  border-bottom: none;
+}
+
+.lead-time {
+  background: var(--yellow-light);
+  color: var(--yellow);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.schedule-notes {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.schedule-notes li {
+  padding: 0.65rem 1rem;
+  background: var(--white);
+  border: 1px solid var(--gray-200);
+  border-left: 3px solid var(--blue-500);
+  border-radius: 0 6px 6px 0;
+  font-size: 0.875rem;
+  color: var(--gray-700);
+}
+
+/* Raw fallback */
+.results-raw {
+  background: var(--white);
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.results-raw pre {
+  white-space: pre-wrap;
+  font-size: 0.875rem;
+  color: var(--gray-700);
+  line-height: 1.6;
+  margin-top: 1rem;
+}
