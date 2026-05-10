@@ -45,6 +45,38 @@ includes:
   - bundle: git+https://github.com/ramparte/superpowers@main#subdirectory=behaviors/superpowers.yaml
 ```
 
+## WozCode Plugin Integration
+
+This bundle includes the [WozCode plugin](https://github.com/WithWoz/wozcode-plugin) for token-optimized coding and exploration. WozCode replaces standard file tools with smarter alternatives that use fewer tokens per operation, reducing session costs.
+
+### Setup
+
+Install the WozCode plugin in Claude Code:
+
+```
+/plugin marketplace add WithWoz/wozcode-plugin
+```
+
+Restart Claude Code to activate, then verify with the `woz:code` badge in the interface.
+
+### WozCode Agents
+
+| Agent | Purpose | Replaces |
+|-------|---------|---------|
+| `woz:code` | Token-optimized coding with batch edits and smart search | `foundation:modular-builder` |
+| `woz:explore` | Fast read-only codebase analysis (haiku model) | `Explore` subagent |
+
+Use `woz:code` as the implementation agent in your recipes for lower token costs:
+
+```yaml
+- id: "implement-task"
+  agent: "woz:code"
+  prompt: |
+    Implement the task following TDD...
+```
+
+---
+
 ## Available Recipes
 
 | Recipe | Purpose |

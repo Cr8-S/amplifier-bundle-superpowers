@@ -1,0 +1,17 @@
+bundle:
+  name: wozcode-behavior
+  version: 1.0.0
+  description: WozCode token-optimized agents for Amplifier - reduces tool call costs during coding and exploration
+
+# This behavior provides the WozCode agents for use within Amplifier workflows.
+# WozCode plugin must be installed in Claude Code for the agents to work:
+#   /plugin marketplace add WithWoz/wozcode-plugin
+#
+# Agents provided:
+#   woz:code    - Enhanced coding agent (replaces foundation:modular-builder)
+#   woz:explore - Fast read-only exploration (replaces Explore subagent)
+
+agents:
+  include:
+    - superpowers:plugins/wozcode/agents/woz-code
+    - superpowers:plugins/wozcode/agents/woz-explore

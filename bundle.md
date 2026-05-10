@@ -11,6 +11,8 @@ includes:
   - bundle: git+https://github.com/microsoft/amplifier-recipes@main
   # Include our own behavior
   - bundle: git+https://github.com/ramparte/superpowers@main#subdirectory=behaviors/superpowers.yaml
+  # Include WozCode plugin for token-optimized coding and exploration agents
+  - bundle: ./plugins/wozcode/behavior.yaml
 ---
 
 # Superpowers Bundle
